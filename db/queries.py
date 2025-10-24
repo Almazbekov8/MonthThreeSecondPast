@@ -1,14 +1,17 @@
 CREATE_TABLE_TASK = """
-    CREATE TABLE IF NOT EXISTS tasks (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        task TEXT NOT NULL
-    )
+CREATE TABLE IF NOT EXISTS tasks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    task TEXT NOT NULL,
+    created_at TEXT
+)
 """
 
-INSERT_TASK = 'INSERT INTO tasks (task) VALUES (?)'
+INSERT_TASK = 'INSERT INTO tasks (task, created_at) VALUES (?, ?)'
 
-SELECT_TASK = "SELECT id, task FROM tasks"
+SELECT_TASK = "SELECT id, task, created_at FROM tasks"
 
 UPDATE_TASK = "UPDATE tasks SET task = ? WHERE id = ?"
 
 DELETE_TASK = 'DELETE FROM tasks WHERE id = ?'
+
+DELETE_ALL_TASKS = "DELETE FROM tasks"
